@@ -5,14 +5,44 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Para mi Corazón de Sandía 🌸</title>
   <style>
-    :root {
-      --color-morado: #6a0dad;
-      --color-azul: #3b82f6;
-      --color-rosa-claro: #f9d5e5;
-      --color-rosa-suave: #fce4ec;
-      --color-blanco: #fff;
-      --color-texto: #333;
-    }
+   :root{
+  --color-morado:#6a0dad;
+  --color-azul:#3b82f6;
+  --color-rosa-claro:#f9d5e5;
+  --color-rosa-suave:#fce4ec;
+  --color-blanco:#fff;
+  --color-texto:#333;
+	  }
+	   
+	   @media (max-width:600px){
+
+header h1{
+font-size:2rem;
+}
+
+.card{
+padding:20px;
+}
+
+.slider img{
+width:220px;
+height:160px;
+}
+
+}
+	   
+	   body::before{
+  content:"";
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:url("https://www.transparenttextures.com/patterns/stardust.png");
+  opacity:0.3;
+  pointer-events:none;
+
+}
     body {
       margin: 0;
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -26,6 +56,11 @@
       padding: 60px 20px 40px;
       box-shadow: 0 4px 8px rgba(106,13,173,0.5);
     }
+	  
+	  .card:last-child{
+  border:2px solid var(--color-morado);
+  background:linear-gradient(135deg,#fff,#fce4ec);
+}
     header img {
       width: 160px;
       height: 160px;
@@ -35,6 +70,12 @@
       border: 4px solid var(--color-rosa-claro);
       box-shadow: 0 0 20px rgba(255, 255, 255, 0.7);
     }
+	  
+	  .card:last-child{
+  border:2px solid var(--color-morado);
+  background:linear-gradient(135deg,#fff,#fce4ec);
+}
+	  
     header h1 {
       font-size: 2.8rem;
       margin: 0;
@@ -47,6 +88,7 @@
       max-width: 800px;
       margin: 40px auto;
       padding: 0 20px 80px;
+	
     }
     .card {
       background: var(--color-blanco);
@@ -82,7 +124,7 @@
 
 .slider-inner {
   display: flex;
-  animation: slideInfinite 5s linear infinite;
+  animation: slideInfinite 25s linear infinite;
 }
 
 .slider img {
@@ -96,32 +138,63 @@
   100% { transform: translateX(-50%); } /* se ajusta según cantidad de fotos */
 }
 
+	  .card{
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 10px 20px rgba(0,0,0,0.2);
+}
+
+.card{
+  transform:scale(0.95);
+}
+
+.card.visible{
+  transform:scale(1);
+}
+	  @keyframes aparecerTitulo{
+  from{
+    opacity:0;
+    transform:translateY(-20px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+header h1{
+  animation:aparecerTitulo 1.5s ease;
+}
   </style>
 </head>
 <body>
   <header>
     <img src="https://i.postimg.cc/3w5WSbJh/bbnn.jpg" alt="Foto juntos">
     <h1>Para mi Corazón de Sandía 🌸</h1>
-    <p>23.02.2023.&nbsp; &nbsp; 29.10.2023&nbsp; &nbsp;&nbsp;</p>
+    <p>23.02.2023 — 29.10.2023</p>
+	  <p id="contador"></p>
   </header>
 
   <main class="container">
 
     <div class="slider">
       <div class="slider-inner">
-        <img src="https://i.postimg.cc/3J3BjvZt/bbnn-1.jpgg" alt="Foto 1">  
+        <img src="https://i.postimg.cc/3J3BjvZt/bbnn-1.jpg" alt="Foto 1">  
         <img src="https://i.postimg.cc/2j0qJLDc/nm.jpg" alt="Foto 2">
         <img src="https://i.postimg.cc/bNdGjYYz/nnnn.jpg" alt="Foto 3">
         <img src="https://i.postimg.cc/3RgXm80M/nmms.jpg" alt="Foto 4">
-		   <img src="https://i.postimg.cc/3J3BjvZt/bbnn-1.jpgg" alt="Foto 5">  
+		   <img src="https://i.postimg.cc/3J3BjvZt/bbnn-1.jpg" alt="Foto 5">  
         <img src="https://i.postimg.cc/2j0qJLDc/nm.jpg" alt="Foto 6">
         <img src="https://i.postimg.cc/bNdGjYYz/nnnn.jpg" alt="Foto 7">
         <img src="https://i.postimg.cc/3RgXm80M/nmms.jpg" alt="Foto 8">
-		   <img src="https://i.postimg.cc/3J3BjvZt/bbnn-1.jpgg" alt="Foto 1">  
+		   <img src="https://i.postimg.cc/3J3BjvZt/bbnn-1.jpg" alt="Foto 1">  
         <img src="https://i.postimg.cc/2j0qJLDc/nm.jpg" alt="Foto 2">
         <img src="https://i.postimg.cc/bNdGjYYz/nnnn.jpg" alt="Foto 3">
         <img src="https://i.postimg.cc/3RgXm80M/nmms.jpg" alt="Foto 4">
-		   <img src="https://i.postimg.cc/3J3BjvZt/bbnn-1.jpgg" alt="Foto 5">  
+		   <img src="https://i.postimg.cc/3J3BjvZt/bbnn-1.jpg" alt="Foto 5">  
         <img src="https://i.postimg.cc/2j0qJLDc/nm.jpg" alt="Foto 6">
         <img src="https://i.postimg.cc/bNdGjYYz/nnnn.jpg" alt="Foto 7">
         <img src="https://i.postimg.cc/3RgXm80M/nmms.jpg" alt="Foto 8">
@@ -389,6 +462,7 @@ Otras veces solo te escucho hablar y pienso: “qué suerte la mía”.
 Porque en ti encontré eso que no sabía que estaba buscando:
 una forma de sentirme acompañado, libre y cuidado al mismo tiempo.
 
+
 No sé si sepas lo mucho que significas en mi vida.
 Pero quiero que lo tengas claro:
 para mí no eres solo “mi novia”.
@@ -450,5 +524,59 @@ Y contigo, ese amor sí es posible.</p>
   <footer>
     Hecho con amor por quien más te piensa. 🌙✨
   </footer>
+  
+	
+	
+	
+	<script>
+const cards = document.querySelectorAll('.card');
 
-  <audio src="/mnt/data/ebc04198-ed93-4240-b3d2-bebbee84ae96.wav" autoplay loop></audio> </body> </html>
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+
+cards.forEach(card => {
+  observer.observe(card);
+});
+
+</script>
+	
+	<script>
+const inicio = new Date("2023-02-23");
+const hoy = new Date();
+const dias = Math.floor((hoy - inicio) / (1000 * 60 * 60 * 24));
+document.getElementById("contador").innerText =
+"Llevamos " + dias + " días desde que empezó todo 💜";
+</script>
+	
+	<!-- Botón música -->
+<div style="position:fixed; bottom:20px; right:20px; z-index:999;">
+  <button onclick="activarMusica()" 
+    style="padding:10px 18px; border:none; border-radius:25px; cursor:pointer; background:#6a0dad; color:white; box-shadow:0 4px 10px rgba(0,0,0,0.3);">
+    Activar música 🎵
+  </button>
+</div>
+
+	
+
+	
+<iframe 
+id="video"
+width="0"
+height="0"
+src="about:blank"
+frameborder="0"
+allow="autoplay; encrypted-media">
+</iframe>
+<script>
+function activarMusica(){
+  document.getElementById("video").src =
+  "https://www.youtube.com/embed/8XRkwAeW82I?autoplay=1&loop=1&playlist=8XRkwAeW82I";
+}
+</script>
+	
+	</body> </html>
